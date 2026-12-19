@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=62", "wheel", "cffi>=1.15.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kb2040_radio_circuit"
+version = "0.1.0"
+description = "FSK modulation and demodulation for amateur radio using KB2040"
+requires-python = ">=3.7"
+authors = [
+    { name = "Wayne Workman", email = "wayne@example.com" }
+]
+dependencies = [
+    "numpy>=1.20.0",
+    "sounddevice>=0.4.0",
+    "cffi>=1.15.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=22.0",
+    "isort>=5.0"
+]
+
+[tool.cffi_modules]
+"viperwolf/build_viperwolf.py:ffibuilder" = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.black]
+line-length = 88
+target-version = ["py37"]
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
